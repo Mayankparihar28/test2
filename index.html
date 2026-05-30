@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYI Innovations - iGaming Software</title>
+  <style>
+    :root {
+      --ink: #0A192F;
+      --night: #0A192F;
+      --violet: #112240;
+      --gold: #D4AF37;
+      --gold-soft: #FBF1CF;
+      --blue: #D4AF37;
+      --text: #0A192F;
+      --muted: #64748B;
+      --line: #DBE2EA;
+      --paper: #ffffff;
+      --soft: #F8FAFC;
+      --white-text: #F8FAFC;
+      --light-text: #CBD5E1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      background: var(--paper);
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: calc(100% - 32px);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 12px 35px rgba(9, 9, 20, 0.06);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0A192F, #112240 62%, #D4AF37);
+      font-size: 0.9rem;
+    }
+
+    .brand span:last-child {
+      font-size: 1.05rem;
+    }
+
+    .brand em {
+      color: var(--blue);
+      font-style: normal;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #334155;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: 6px;
+      border: 0;
+      padding: 0 18px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      background: var(--gold);
+      color: #0A192F;
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.24);
+    }
+
+    .btn.dark {
+      background: #112240;
+      color: var(--white-text);
+      box-shadow: none;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 640px;
+      color: var(--white-text);
+      background:
+        linear-gradient(90deg, rgba(10, 25, 47, 0.98) 0%, rgba(10, 25, 47, 0.9) 44%, rgba(10, 25, 47, 0.34) 100%),
+        url("assets/casino-software-hero.png") center right / cover no-repeat,
+        var(--night);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: -150px;
+      height: 230px;
+      border-radius: 50% 50% 0 0;
+      background: #ffffff;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 92px 0 170px;
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: clamp(2.7rem, 7vw, 5.65rem);
+      line-height: 0.9;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1 strong {
+      display: block;
+      color: var(--gold);
+      text-shadow: 0 0 34px rgba(212, 175, 55, 0.18);
+    }
+
+    .hero-copy {
+      max-width: 560px;
+      margin-bottom: 28px;
+      color: var(--light-text);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stats {
+      position: relative;
+      z-index: 2;
+      margin-top: -78px;
+      padding-bottom: 44px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 26px;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 22px 55px rgba(6, 8, 24, 0.12);
+    }
+
+    .stat {
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:last-child { border-right: 0; }
+
+    .stat strong {
+      display: block;
+      color: var(--gold);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+
+    .section-head h2 {
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .dark-section {
+      color: var(--white-text);
+      background: var(--night);
+    }
+
+    .dark-section .section-head h2,
+    .dark-section .section-head p {
+      color: var(--white-text);
+    }
+
+    .models {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .model-card,
+    .feature-card,
+    .why-card,
+    .process-card {
+      border-radius: 8px;
+      padding: 26px;
+    }
+
+    .model-card {
+      min-height: 250px;
+      background: #ffffff;
+      color: var(--text);
+      border-top: 6px solid var(--gold);
+    }
+
+    .model-card h3,
+    .feature-card h3,
+    .why-card h3,
+    .process-card h3 {
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 1.2rem;
+      text-transform: uppercase;
+    }
+
+    .model-card p,
+    .feature-card p,
+    .why-card p,
+    .process-card p {
+      color: var(--muted);
+      line-height: 1.62;
+    }
+
+    .checks {
+      display: grid;
+      gap: 9px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      color: #33384a;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .checks li::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .stack {
+      background: #ffffff;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #ffffff 0%, #FBF1CF 100%);
+    }
+
+    .feature-card:nth-child(2),
+    .feature-card:nth-child(3) {
+      background: linear-gradient(135deg, #ffffff 0%, #eef3ff 100%);
+    }
+
+    .feature-card .symbol {
+      float: right;
+      width: 82px;
+      height: 82px;
+      display: grid;
+      place-items: center;
+      margin-left: 20px;
+      border-radius: 50%;
+      background: #0A192F;
+      color: var(--gold);
+      font-size: 2.4rem;
+      font-weight: 900;
+      box-shadow: inset 0 0 0 6px rgba(212, 175, 55, 0.18);
+    }
+
+    .provider-band {
+      background: var(--soft);
+    }
+
+    .providers {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .provider {
+      min-height: 74px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: #2e3446;
+      font-size: 0.85rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .panel-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mini-panel {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 14px 30px rgba(9, 9, 20, 0.05);
+    }
+
+    .mini-panel h3 {
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .mini-panel p {
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.93rem;
+    }
+
+    .showcase {
+      min-height: 430px;
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 72% 72%, rgba(212, 175, 55, 0.36), transparent 22%),
+        radial-gradient(circle at 28% 20%, rgba(248, 250, 252, 0.14), transparent 26%),
+        linear-gradient(135deg, #0A192F, #112240);
+      padding: 28px;
+      color: var(--white-text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .showcase img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+      filter: saturate(1.1) contrast(1.04);
+    }
+
+    .showcase h3 {
+      color: var(--white-text);
+      font-size: 1.5rem;
+    }
+
+    .process {
+      background: #F8FAFC;
+    }
+
+    .process-grid,
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .process-card {
+      background: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .process-card span {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #0A192F;
+      font-weight: 900;
+    }
+
+    .why-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+    }
+
+    .cta {
+      padding: 0;
+      background: var(--night);
+    }
+
+    .cta-banner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      padding: 42px;
+      border-radius: 8px;
+      color: var(--white-text);
+      background:
+        radial-gradient(circle at right, rgba(212, 175, 55, 0.22), transparent 32%),
+        linear-gradient(135deg, #0A192F, #112240);
+    }
+
+    .cta h2 {
+      margin-bottom: 8px;
+      color: var(--white-text);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+    }
+
+    .cta p {
+      margin-bottom: 0;
+      color: var(--light-text);
+      line-height: 1.7;
+    }
+
+    .faq {
+      background: #0A192F;
+      color: var(--white-text);
+    }
+
+    .faq .section-head h2 {
+      color: var(--white-text);
+    }
+
+    details {
+      margin-bottom: 10px;
+      border-radius: 6px;
+      background: #112240;
+      color: var(--white-text);
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 18px 22px;
+      font-weight: 900;
+    }
+
+    details p {
+      margin: 0;
+      padding: 0 22px 20px;
+      color: var(--light-text);
+      line-height: 1.65;
+    }
+
+    footer {
+      padding: 48px 0 24px;
+      background: #112240;
+      color: var(--white-text);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    footer h3 {
+      margin-bottom: 14px;
+      color: var(--white-text);
+      font-size: 1rem;
+    }
+
+    footer p,
+    footer a {
+      color: var(--light-text);
+      line-height: 1.8;
+      font-size: 0.94rem;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 8px;
+    }
+
+    .copyright {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--light-text);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .stats-grid,
+      .models,
+      .feature-grid,
+      .providers,
+      .process-grid,
+      .why-grid,
+      .split,
+      .cta-banner,
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .split,
+      .cta-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: calc(100% - 28px);
+      }
+
+      .nav {
+        min-height: 66px;
+        gap: 10px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand span:last-child {
+        font-size: 0.98rem;
+      }
+
+      .topbar .btn {
+        min-height: 40px;
+        padding: 0 12px;
+        font-size: 0.82rem;
+      }
+
+      .hero {
+        min-height: auto;
+        background:
+          linear-gradient(180deg, rgba(10, 25, 47, 0.97), rgba(10, 25, 47, 0.84)),
+          url("assets/casino-software-hero.png") center / cover no-repeat,
+          var(--night);
+      }
+
+      .hero-content {
+        padding: 72px 0 130px;
+      }
+
+      h1 {
+        font-size: clamp(2.4rem, 13vw, 3.4rem);
+      }
+
+      .section-head h2 {
+        font-size: clamp(1.85rem, 9vw, 2.55rem);
+      }
+
+      .hero-copy {
+        font-size: 1rem;
+      }
+
+      .stats-grid,
+      .models,
+      .feature-grid,
+      .providers,
+      .process-grid,
+      .why-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        padding-bottom: 14px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      .cta-banner,
+      .model-card,
+      .feature-card,
+      .why-card,
+      .process-card {
+        padding: 22px;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">CYI</span>
+        <span>CYI<em>innovations</em></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#stack">Solutions</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn" href="https://cyiinnovations.com/contact/">Book Demo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow">Enterprise iGaming Software Development</p>
+          <h1>Casino <strong>Software</strong></h1>
+          <p class="hero-copy">CYI Innovations builds AI-powered iGaming platforms for casino, sportsbook, fantasy sports, crypto gambling, sweepstakes, and white-label operators. Launch faster with scalable architecture, compliance-ready workflows, and post-launch technical support.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://cyiinnovations.com/contact/">Book a Free Demo</a>
+            <a class="btn dark" href="#services">Explore Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="container stats-grid">
+        <div class="stat"><strong>24/7</strong><span>Monitoring & support</span></div>
+        <div class="stat"><strong>AI</strong><span>Player intelligence</span></div>
+        <div class="stat"><strong>API</strong><span>Open integrations</span></div>
+        <div class="stat"><strong>2026</strong><span>Modern iGaming stack</span></div>
+      </div>
+    </div>
+
+    <section class="dark-section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Deployment Models</p>
+          <h2>Casino Software Built Around Your Launch Plan</h2>
+          <p>Choose a white-label launch, turnkey ownership, or custom platform architecture with the same compliance-first engineering discipline.</p>
+        </div>
+        <div class="models">
+          <article class="model-card">
+            <h3>White Label Casino</h3>
+            <p>Fastest path to market with a branded casino product, managed technical operations, and ready integrations.</p>
+            <ul class="checks">
+              <li>Brand-ready player journey</li>
+              <li>Managed platform operations</li>
+              <li>Payment and provider setup</li>
+            </ul>
+          </article>
+          <article class="model-card">
+            <h3>Turnkey Casino</h3>
+            <p>A complete owned platform with modular architecture, admin dashboards, wallet systems, and operator control.</p>
+            <ul class="checks">
+              <li>Full platform ownership</li>
+              <li>Back-office management</li>
+              <li>Source-code-ready delivery</li>
+            </ul>
+          </article>
+          <article class="model-card">
+            <h3>Custom iGaming</h3>
+            <p>Bespoke casino, sportsbook, crypto, fantasy, and sweepstakes systems designed for specific markets.</p>
+            <ul class="checks">
+              <li>Market-specific workflows</li>
+              <li>Custom UX and game logic</li>
+              <li>Scalable cloud deployment</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack" id="stack">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Modular Solutions Stack</p>
+          <h2>Everything Operators Need to Launch and Scale</h2>
+          <p>CYI Innovations brings together platform engineering, game integrations, wallets, compliance, CRM, analytics, and ongoing support.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="symbol">$</span>
+            <h3>Crypto Casino Software</h3>
+            <p>Native crypto wallet support for BTC, ETH, USDT, LTC, exchange-rate handling, transaction monitoring, and provably fair mechanics.</p>
+          </article>
+          <article class="feature-card">
+            <span class="symbol">AI</span>
+            <h3>AI iGaming Development</h3>
+            <p>Predictive engines, player segmentation, fraud signals, bonus personalization, and real-time operator intelligence.</p>
+          </article>
+          <article class="feature-card">
+            <span class="symbol">88</span>
+            <h3>Casino Game Development</h3>
+            <p>Slots, table games, live casino experiences, virtual sports, and content workflows for richer player engagement.</p>
+          </article>
+          <article class="feature-card">
+            <span class="symbol">SB</span>
+            <h3>Sports Betting Software</h3>
+            <p>Sportsbook products with odds feeds, bet slip flows, trading integrations, risk controls, and campaign-ready scaling.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="provider-band">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Open Architecture</p>
+          <h2>Game Providers and Aggregation Ready</h2>
+        </div>
+        <div class="providers">
+          <div class="provider">Evolution</div>
+          <div class="provider">Pragmatic Play</div>
+          <div class="provider">NetEnt</div>
+          <div class="provider">Microgaming</div>
+          <div class="provider">Hacksaw</div>
+          <div class="provider">Spribe</div>
+          <div class="provider">Red Tiger</div>
+          <div class="provider">Quickspin</div>
+          <div class="provider">Yggdrasil</div>
+          <div class="provider">Relax Gaming</div>
+          <div class="provider">Push Gaming</div>
+          <div class="provider">Play'n GO</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Core Software</p>
+          <h2>Enhance, Automate, and Scale with CYI</h2>
+          <div class="panel-list">
+            <article class="mini-panel">
+              <h3>Compliance Workflows</h3>
+              <p>KYC, AML, responsible gaming, audit logs, permissions, and licensing-support documentation.</p>
+            </article>
+            <article class="mini-panel">
+              <h3>Payment Gateway Orchestration</h3>
+              <p>Global and regional processors, automated routing, currency conversion, and fraud screening.</p>
+            </article>
+            <article class="mini-panel">
+              <h3>CRM, Bonus, and Loyalty</h3>
+              <p>VIP tiers, free spins, cashback, missions, affiliate tracking, campaigns, and automated rewards.</p>
+            </article>
+            <article class="mini-panel">
+              <h3>Real-Time Analytics</h3>
+              <p>Revenue, GGR, NGR, cohorts, retention, game performance, and campaign visibility.</p>
+            </article>
+          </div>
+        </div>
+        <aside class="showcase">
+          <img src="assets/casino-software-hero.png" alt="Premium casino software visual with roulette wheel and data-style lighting">
+          <div>
+            <h3>Built for launch day and the traffic spike after it.</h3>
+            <p>Auto-scaling cloud infrastructure, open APIs, and dedicated technical ownership after go-live.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Development Process</p>
+          <h2>From Brief to Live, Without Guesswork</h2>
+        </div>
+        <div class="process-grid">
+          <article class="process-card"><span>01</span><h3>Discovery</h3><p>Map market, compliance, product goals, and operator requirements before development.</p></article>
+          <article class="process-card"><span>02</span><h3>Planning</h3><p>Define specs, technology decisions, delivery milestones, and integration requirements.</p></article>
+          <article class="process-card"><span>03</span><h3>Design</h3><p>Create mobile-first UX built for registration, lobby discovery, cashier, and retention.</p></article>
+          <article class="process-card"><span>04</span><h3>Deployment</h3><p>Launch with testing, hosting, provider setup, payment activation, monitoring, and support.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Why CYI Innovations</p>
+          <h2>Built for Serious iGaming Operators</h2>
+        </div>
+        <div class="why-grid">
+          <article class="why-card"><h3>iGaming Focus</h3><p>Specialized team with knowledge of player psychology, compliance, economics, and market nuance.</p></article>
+          <article class="why-card"><h3>Compliance First</h3><p>Regulated-market standards are considered from the first sprint, not patched in later.</p></article>
+          <article class="why-card"><h3>Modern Codebase</h3><p>Modular architecture that can evolve with new features, markets, and providers.</p></article>
+          <article class="why-card"><h3>Post-Launch Partner</h3><p>Technical account management, monitoring, maintenance, and continuous product development.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-banner">
+        <div>
+          <p class="eyebrow">Confidential Conversation</p>
+          <h2>Your Platform Starts Here.</h2>
+          <p>Whether you need a white-label launch, turnkey casino, sportsbook, crypto product, or multi-vertical platform, CYI can map the right architecture and launch path.</p>
+        </div>
+        <a class="btn" href="https://cyiinnovations.com/contact/">Speak to an Expert</a>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Common Questions From Operators</h2>
+        </div>
+        <details open>
+          <summary>What is the difference between white label and turnkey casino solutions?</summary>
+          <p>White label is the fastest managed route to market. Turnkey gives you a complete owned platform with deeper control over technology, roadmap, and operations.</p>
+        </details>
+        <details>
+          <summary>Can CYI support cryptocurrency payments?</summary>
+          <p>Yes. CYI supports crypto wallets, transaction monitoring, exchange-rate handling, configurable limits, and crypto casino product tracks.</p>
+        </details>
+        <details>
+          <summary>Do you handle game provider integrations?</summary>
+          <p>The platform can connect to leading aggregators, studios, odds feeds, payment processors, KYC vendors, CRM systems, and analytics tools.</p>
+        </details>
+        <details>
+          <summary>What does post-launch support include?</summary>
+          <p>Support can include technical account management, incident monitoring, maintenance, updates, performance checks, and continued product development.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="#"><span class="brand-mark">CYI</span><span>CYI<em>innovations</em></span></a>
+        <p>Enterprise iGaming software for casino, sportsbook, fantasy sports, sweepstakes, and crypto gambling operators.</p>
+      </div>
+      <div class="footer-links">
+        <h3>Product</h3>
+        <a href="https://cyiinnovations.com/services/">All Services</a>
+        <a href="https://cyiinnovations.com/ai-igaming-development/">AI iGaming</a>
+        <a href="https://cyiinnovations.com/casino-software-development/">Casino Software</a>
+        <a href="https://cyiinnovations.com/casino-game-development/">Casino Games</a>
+      </div>
+      <div class="footer-links">
+        <h3>Company</h3>
+        <a href="https://cyiinnovations.com/about/">About</a>
+        <a href="https://cyiinnovations.com/blog/">Insights</a>
+        <a href="https://cyiinnovations.com/contact/">Contact</a>
+        <a href="https://cyiinnovations.com/online-casino/">Online Casino</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><a href="mailto:hello@cyiinnovations.com">hello@cyiinnovations.com</a><br><a href="tel:+35620104040">+356 2010 4040</a><br>SmartCity, Kalkara, Malta</p>
+      </div>
+    </div>
+    <div class="container copyright">Copyright 2026 CYI Innovations. All Rights Reserved.</div>
+  </footer>
+</body>
+</html>
